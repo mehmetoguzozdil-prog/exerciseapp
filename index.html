@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="manifest" href="manifest.json">
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayçi Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="character-container">
+        <img src="buttercup.png" alt="Buttercup Pilates" class="character-img">
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="header-left">
+                <button id="back-to-hub" class="back-btn hidden"><i class="ri-arrow-left-line"></i></button>
+                <div class="header-content">
+                    <h1>Ayçi Planner</h1>
+                    <p class="subtitle">Plan, Track, Shine.</p>
+                </div>
+            </div>
+            <div class="weekly-stats hidden" id="week-stats-display">
+                <div class="stat-card">
+                    <i class="ri-fire-line"></i>
+                    <div class="stat-info">
+                        <span class="stat-label">Weekly Burn</span>
+                        <span class="stat-value" id="weekly-total">0 kcal</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Week Hub View -->
+        <section id="week-hub" class="view-section">
+            <div class="week-hub-grid" id="week-hub-grid">
+                <!-- Week Cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- Weekly Planner View -->
+        <main id="planner-view" class="view-section hidden">
+            <div class="week-grid" id="week-grid">
+                <!-- Days will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Activity -->
+    <div class="modal-overlay" id="activity-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add Activity</h2>
+                <button class="close-modal" id="close-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Activity Name</label>
+                    <input type="text" id="activity-name" placeholder="e.g. Yoga, Running, HIIT">
+                </div>
+                <input type="hidden" id="activity-day">
+                <input type="hidden" id="activity-interval">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="save-activity">Add to Schedule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Completing Activity (Calories) -->
+    <div class="modal-overlay" id="completion-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Activity Completed!</h2>
+                <button class="close-modal" id="close-completion-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--text-light);">Great job! How many calories did you burn?</p>
+                <div class="form-group">
+                    <label>Calories Burned (kcal)</label>
+                    <input type="number" id="completion-calories" placeholder="e.g. 300" autofocus>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="save-completion">Save Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Delete Confirmation -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Delete Activity?</h2>
+                <button class="close-modal" id="close-delete-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--text-main); font-size: 1rem;">Are you sure you want to
+                    delete this activity? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 1rem;">
+                <button class="btn-secondary" id="cancel-delete"
+                    style="flex: 1; background: #e2e8f0; color: #000; border: 2px solid #000; padding: 0.9rem; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 1rem;">Cancel</button>
+                <button class="btn-primary" id="confirm-delete"
+                    style="flex: 1; background: #ff4d4d; border-color: #ff4d4d;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
